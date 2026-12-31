@@ -1,11 +1,45 @@
 # MEPSAN
 
+**Türkçe** | [English](README.en.md)
+
 Akaryakıt istasyonu yönetim paneli: pompa, müşteri ve satış takibi.
+
+[![MEPSAN tanıtım videosu](docs/tanitim.gif)](docs/mepsan-tanitim.mp4)
+
+Tam videoyu izlemek için görsele tıkla: [mepsan-tanitim.mp4](docs/mepsan-tanitim.mp4) (39 saniye).
+
+## Ekran görüntüleri
+
+Görüntülerdeki müşteri ve satış verileri örnektir.
+
+| | |
+| --- | --- |
+| **Kontrol paneli**<br>![Kontrol paneli](docs/ekran/tr/panel.webp) | **Yakıt ve pompa durumu dağılımı**<br>![Yakıt ve pompa durumu dağılımı](docs/ekran/tr/panel-grafikler.webp) |
+| **Pompalar**<br>![Pompalar](docs/ekran/tr/pompalar.webp) | **Pompa detayı**<br>![Pompa detayı](docs/ekran/tr/pompa-detay.webp) |
+| **Satış ekleme**<br>![Satış ekleme](docs/ekran/tr/satis-ekle.webp) | **Arızalı pompa**<br>![Arızalı pompa](docs/ekran/tr/arizali-pompa.webp) |
+| **Müşteriler**<br>![Müşteriler](docs/ekran/tr/musteriler.webp) | **Müşteri detayı**<br>![Müşteri detayı](docs/ekran/tr/musteri-detay.webp) |
+
+<details>
+<summary>Diğer ekranlar</summary>
+
+| | |
+| --- | --- |
+| **Giriş**<br>![Giriş](docs/ekran/tr/giris.webp) | **Kayıt**<br>![Kayıt](docs/ekran/tr/kayit.webp) |
+| **Son satışlar**<br>![Son satışlar](docs/ekran/tr/panel-son-satislar.webp) | **Yeni müşteri**<br>![Yeni müşteri](docs/ekran/tr/yeni-musteri.webp) |
+| **Müşteri güncelleme**<br>![Müşteri güncelleme](docs/ekran/tr/musteri-guncelle.webp) | **Profil**<br>![Profil](docs/ekran/tr/profil.webp) |
+| **Şifre değiştirme**<br>![Şifre değiştirme](docs/ekran/tr/sifre.webp) | |
+
+<img src="docs/ekran/tr/mobil-panel.webp" width="280" alt="Telefonda kontrol paneli">
+
+</details>
+
+## Proje yapısı
 
 | Klasör | İçerik |
 | --- | --- |
 | `backend/` | Express 5 + Prisma 7 + PostgreSQL API |
 | `frontend/` | React 19 + Vite arayüzü |
+| `docs/` | Tanıtım videosu ve ekran görüntüleri |
 | `arsiv/mongodb-backend/` | Eski Express + MongoDB iskeleti, uygulama tarafından kullanılmaz |
 
 ## Gereksinimler

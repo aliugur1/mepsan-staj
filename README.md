@@ -6,6 +6,7 @@ Akaryakıt istasyonu yönetim paneli: pompa, müşteri ve satış takibi.
 | --- | --- |
 | `backend/` | Express 5 + Prisma 7 + PostgreSQL API |
 | `frontend/` | React 19 + Vite arayüzü |
+| `arsiv/mongodb-backend/` | Eski Express + MongoDB iskeleti, uygulama tarafından kullanılmaz |
 
 ## Gereksinimler
 
@@ -100,4 +101,4 @@ Pompa detay ekranındaki **Satış Ekle** düğmesiyle ya da `POST /api/sales` i
 
 ## Geçmiş
 
-Bu repo, `backend-postresql` (`ugur-user` dalı) ve `stajyer-fronted` (`ugur-format2` dalı) repolarının commit geçmişi korunarak `git subtree` ile birleştirilmesiyle oluşturuldu.
+Bu repo, `backend-postresql` (`ugur-user` dalı), `stajyer-fronted` (`ugur-format2` dalı) ve `mepsan-backend` (`ugur-backend` dalı) repolarının commit geçmişi korunarak `git subtree` ile birleştirilmesiyle oluşturuldu.

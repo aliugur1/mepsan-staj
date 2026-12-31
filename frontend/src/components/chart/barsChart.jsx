@@ -2,7 +2,16 @@ import { useEffect, useRef } from "react";
 import Chart from "chart.js/auto";
 import { useTranslation } from "react-i18next";
 
-function MetricLineChart({ data, title, dataKey, color }) {
+// Backend günleri UTC gece yarısı olarak gönderir ("2026-12-02T00:00:00.000Z" -> "2 Ara")
+function formatDay(label, language) {
+  return new Date(label).toLocaleDateString(language === "en" ? "en-GB" : "tr-TR", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
+}
+
+function MetricLineChart({ data, title, dataKey, color, language }) {
   const canvasRef = useRef(null);
   const chartRef = useRef(null);
   useEffect(() => {
@@ -10,7 +19,7 @@ function MetricLineChart({ data, title, dataKey, color }) {
     chartRef.current = new Chart(canvasRef.current, {
       type: "line",
       data: {
-        labels: data.map((d) => d.label),
+        labels: data.map((d) => formatDay(d.label, language)),
         datasets: [
           {
             label: title,
@@ -70,7 +79,7 @@ function MetricLineChart({ data, title, dataKey, color }) {
     return () => {
       chartRef.current?.destroy();
     };
-  }, [data, title, dataKey, color]);
+  }, [data, title, dataKey, color, language]);
   return (
     <div className="w-full">
       <h4 className="text-sm font-semibold text-slate-700 mb-2">{title}</h4>
@@ -81,7 +90,7 @@ function MetricLineChart({ data, title, dataKey, color }) {
   );
 }
 export default function BarsChart({ data }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <div className="w-full bg-white rounded-2xl shadow-sm p-6">
       <h3 className="font-bold text-slate-900 mb-6">{t("barsChart.name")} </h3>
@@ -91,18 +100,21 @@ export default function BarsChart({ data }) {
           title={t("barsChart.1")}
           dataKey="salesCount"
           color="#3b82f6"
+          language={i18n.language}
         />
         <MetricLineChart
           data={data}
           title={t("barsChart.2")}
           dataKey="totalLiter"
           color="#22c55e"
+          language={i18n.language}
         />
         <MetricLineChart
           data={data}
           title={t("barsChart.3")}
           dataKey="revenue"
           color="#f97316"
+          language={i18n.language}
         />
       </div>
     </div>

@@ -1,0 +1,23 @@
+# Bağımlılıklar
+node_modules/
+
+# Ortam değişkenleri (gerçek değerler asla commit edilmez)
+.env
+.env.*
+!.env.example
+
+# Derleme ve test çıktıları
+dist/
+dist-ssr/
+build/
+coverage/
+/backend/generated/prisma
+
+# Loglar
+logs/
+*.log
+
+# Editör ve işletim sistemi
+.idea/
+.DS_Store
+*.local

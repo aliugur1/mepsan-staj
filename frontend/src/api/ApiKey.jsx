@@ -1,4 +1,8 @@
-export const API_URL = "http://localhost:3000";
+// Backend adresi frontend/.env dosyasından gelir (örnek: .env.example)
+export const API_URL = import.meta.env.VITE_API_URL;
+if (!API_URL) {
+  throw new Error("VITE_API_URL tanımlı değil. .env.example dosyasını .env olarak kopyalayın.");
+}
 
 export async function api(path, { skipAuthRedirect = false, ...options } = {}) {
   const token =

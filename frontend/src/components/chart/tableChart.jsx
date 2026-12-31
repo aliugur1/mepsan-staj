@@ -49,7 +49,7 @@ function TableChart({ rows01, rows02 }) {
               </tr>
             </thead>
             <tbody>
-              {rows02?.slice(-5).map((row02) => (
+              {rows02?.slice(0, 5).map((row02) => (
                 <tr
                   key={row02?.id}
                   className="odd:bg-neutral-primary even:bg-neutral-secondary-soft border-b border-default"
@@ -154,7 +154,7 @@ function TableChart({ rows01, rows02 }) {
               </tr>
             </thead>
             <tbody>
-              {rows01?.slice(-5).map((row01) => (
+              {rows01?.slice(0, 5).map((row01) => (
                 <tr
                   key={row01?.id}
                   className="odd:bg-neutral-primary even:bg-neutral-secondary-soft border-b border-default"

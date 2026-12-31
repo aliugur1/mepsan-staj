@@ -80,7 +80,7 @@ export default function Dashboard() {
       },
       {
         title: t("DSC4"),
-        price: dashboardData?.data?.summary?.todayTotalLiter,
+        price: dashboardData?.data?.summary?.todayLiter,
       },
       {
         title: t("DSC5"),

@@ -16,6 +16,7 @@ import ModalError from "../Modal/ModalError";
 export default function PumpDetails() {
   const { t } = useTranslation();
   const { id } = useParams(); //burada navigate aktardıgımız id yakalıyoruz
+  const [pumpData, setPumpData] = useState(null);
   const [statisticsData, setStatisticsData] = useState("");
   // const [recentSalesData, setRecentSalesData] = useState("");
   const [fuelSummaryData, setFuelSummaryData] = useState("");
@@ -55,6 +56,7 @@ export default function PumpDetails() {
     const getAllData = async () => {
       try {
         const data = await api(`/api/pumps/${id}`); //burada ip de statics gidiyoruz
+        setPumpData(data.data.pump);
         setStatisticsData(data.data.statisticsData); // bunu pumps ta yakalayabilirdim ama ben ilk başta statistics  kendim yaz
         // setRecentSalesData(data.data.recentSales);
         setFuelSummaryData(data.data.fuelSummaryData);
@@ -67,7 +69,7 @@ export default function PumpDetails() {
   }, [id]);
   const { GetTable } = useTable();
   const location = useLocation();
-  const pump = location.state; //objeyi burada yakalıyoruz
+  const pump = pumpData || location.state; //güncel veri gelene kadar listeden gelen objeyi gösteriyoruz
   const [isFaultModalOpen, setIsFaultModalOpen] = useState(false);
   // console.log(recentSalesData);
   const summaryPumpT = {
@@ -318,7 +320,7 @@ export default function PumpDetails() {
         </div>
       </div>
       <ModalFault
-        pump={pump.id}
+        pump={id}
         isModalOpen={isFaultModalOpen}
         onClose={() => setIsFaultModalOpen(false)}
       />

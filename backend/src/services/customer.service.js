@@ -67,26 +67,27 @@ async function getCustomerMonthly(customerId) {
   // 2. Performans için sadece grafik oluşturmada gerekli olan kolonları veri tabanından çek
   const sales = await prisma.sale.findMany({
     where: { customerId },
-    select: { saleDate: true, liter: true, totalAmount: true },
+    select: { createdAt: true, liter: true, totalAmount: true },
   });
   // 3. Çekilen ham satış verilerini ay bazında gruplayarak topla
   const grouped = sales.reduce((acc, sale) => {
     // Tarihi "YYYY-MM" formatına getirerek grup anahtarı yap (Örn: "2026-08")
-    const key = sale.saleDate.toISOString().slice(0, 7);
+    const key = sale.createdAt.toISOString().slice(0, 7);
     // Eğer bu ay için daha önce bir grup açılmadıysa ilk değerlerle oluştur
     if (!acc[key]) {
-      acc[key] = { labels: key, salesCount: 0, totalLiter: 0, totalAmount: 0 };
+      acc[key] = { label: key, salesCount: 0, totalLiter: 0, totalAmount: 0 };
     }
+    // Decimal alanlar Number'a çevrilmezse toplama metin birleştirmeye dönüşür
     // Mevcut ayın grubundaki toplamları güncelle
     acc[key].salesCount += 1;
-    acc[key].totalLiter += sale.liter ?? 0;
-    acc[key].totalAmount += sale.totalAmount ?? 0;
+    acc[key].totalLiter += Number(sale.liter ?? 0);
+    acc[key].totalAmount += Number(sale.totalAmount ?? 0);
 
     return acc;
   }, {});
   // 4. Obje yapısındaki grupları diziye çevir ve eskiden yeniye doğru (kronolojik) sırala
   return Object.values(grouped).sort((a, b) =>
-    a.labels.localeCompare(b.labels),
+    a.label.localeCompare(b.label),
   );
 }
 async function getCustomerPayment(customerId) {

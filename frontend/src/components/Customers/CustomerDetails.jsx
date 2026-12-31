@@ -68,6 +68,8 @@ export default function CustomerDetails() {
   //   const customer = location.state; //objeyi burada yakalıyoruz
   const customer = customersDetailData?.data?.customer;
   const payment = customersDetailData?.data?.paymentDistribution;
+  // kartlar sıraya göre değil ödeme türüne göre eşleşmeli, backend sırayı garanti etmiyor
+  const paymentByType = (type) => payment?.find((p) => p.paymentType === type);
   const fuelDistribution = customersDetailData?.data?.fuelDistribution;
   const monthlyChart = customersDetailData?.data?.monthlyChart;
   const recentSales = salesData;
@@ -283,15 +285,15 @@ export default function CustomerDetails() {
     card: [
       {
         title: t("customer.SP03"),
-        price: payment?.[0]?.count,
+        price: paymentByType("CREDIT_CARD")?.count,
       },
       {
         title: t("customer.SP04"),
-        price: payment?.[0]?.totalLiter,
+        price: paymentByType("CREDIT_CARD")?.totalLiter,
       },
       {
         title: t("customer.SP05"),
-        price: payment?.[0]?.totalAmount,
+        price: paymentByType("CREDIT_CARD")?.totalAmount,
       },
     ],
   };
@@ -301,15 +303,15 @@ export default function CustomerDetails() {
     card: [
       {
         title: t("customer.SP13"),
-        price: payment?.[1]?.count,
+        price: paymentByType("FLEET_CARD")?.count,
       },
       {
         title: t("customer.SP14"),
-        price: payment?.[1]?.totalLiter,
+        price: paymentByType("FLEET_CARD")?.totalLiter,
       },
       {
         title: t("customer.SP15"),
-        price: payment?.[1]?.totalAmount,
+        price: paymentByType("FLEET_CARD")?.totalAmount,
       },
     ],
   };
@@ -319,15 +321,15 @@ export default function CustomerDetails() {
     card: [
       {
         title: t("customer.SP03"),
-        price: payment?.[2]?.count,
+        price: paymentByType("ON_ACCOUNT")?.count,
       },
       {
         title: t("customer.SP04"),
-        price: payment?.[2]?.totalLiter,
+        price: paymentByType("ON_ACCOUNT")?.totalLiter,
       },
       {
         title: t("customer.SP05"),
-        price: payment?.[2]?.totalAmount,
+        price: paymentByType("ON_ACCOUNT")?.totalAmount,
       },
     ],
   };
@@ -337,15 +339,15 @@ export default function CustomerDetails() {
     card: [
       {
         title: t("customer.SP03"),
-        price: payment?.[3]?.count,
+        price: paymentByType("CASH")?.count,
       },
       {
         title: t("customer.SP04"),
-        price: payment?.[3]?.totalLiter,
+        price: paymentByType("CASH")?.totalLiter,
       },
       {
         title: t("customer.SP05"),
-        price: payment?.[3]?.totalAmount,
+        price: paymentByType("CASH")?.totalAmount,
       },
     ],
   };

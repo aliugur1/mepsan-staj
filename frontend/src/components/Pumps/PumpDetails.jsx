@@ -53,11 +53,15 @@ export default function PumpDetails() {
   }, [id, globalFilter, pagination, sorting]);
   useEffect(() => {
     const getAllData = async () => {
-      const data = await api(`/api/pumps/${id}`); //burada ip de statics gidiyoruz
-      setStatisticsData(data.data.statistics); // bunu pumps ta yakalayabilirdim ama ben ilk başta statistics  kendim yaz
-      // setRecentSalesData(data.data.recentSales);
-      setFuelSummaryData(data.data.fuelSummary);
-      setMaintenanceData(data.data.maintenance);
+      try {
+        const data = await api(`/api/pumps/${id}`); //burada ip de statics gidiyoruz
+        setStatisticsData(data.data.statisticsData); // bunu pumps ta yakalayabilirdim ama ben ilk başta statistics  kendim yaz
+        // setRecentSalesData(data.data.recentSales);
+        setFuelSummaryData(data.data.fuelSummaryData);
+        setMaintenanceData(data.data.maintenanceData);
+      } catch (err) {
+        setError(err.message);
+      }
     }; //şimdi bir daha kodu değiştirme hem objeyi asagıdaki şekilde getirebiliriz
     getAllData();
   }, [id]);
@@ -81,7 +85,7 @@ export default function PumpDetails() {
 
       {
         title: t("PSP4"),
-        price: statisticsData?.today?.revenue,
+        price: statisticsData?.today?.totalRevenue,
       },
     ],
   };
@@ -100,7 +104,7 @@ export default function PumpDetails() {
 
       {
         title: t("PSP74"),
-        price: statisticsData?.last7Days?.revenue,
+        price: statisticsData?.last7Days?.totalRevenue,
       },
     ],
   };
@@ -119,7 +123,7 @@ export default function PumpDetails() {
 
       {
         title: t("PSP34"),
-        price: statisticsData?.last30Days?.revenue,
+        price: statisticsData?.last30Days?.totalRevenue,
       },
     ],
   };
@@ -130,21 +134,21 @@ export default function PumpDetails() {
       {
         title: t("PSF2"),
         price:
-          TypeLabels[fuelSummaryData[0]?.fuelType] ||
-          fuelSummaryData[0]?.fuelType,
+          TypeLabels[fuelSummaryData?.fuelType] ||
+          fuelSummaryData?.fuelType,
       },
       {
         title: t("PSF3"),
-        price: fuelSummaryData[0]?.salesCount,
+        price: fuelSummaryData?.salesCount,
       },
 
       {
         title: t("PSF4"),
-        price: fuelSummaryData[0]?.totalLiter?.toFixed(2),
+        price: fuelSummaryData && Number(fuelSummaryData.totalLiter).toFixed(2),
       },
       {
         title: t("PSF5"),
-        price: fuelSummaryData[0]?.revenue?.toFixed(2),
+        price: fuelSummaryData && Number(fuelSummaryData.revenue).toFixed(2),
       },
     ],
   };

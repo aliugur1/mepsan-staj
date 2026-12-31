@@ -2,6 +2,8 @@ const asyncHandler = require("../utils/asyncHandler");
 const ApiError = require("../utils/ApiError");
 const { success, list } = require("../utils/apiResponse");
 const pumpService = require("../services/pump.service");
+const saleService = require("../services/sale.service");
+const { salesQuerySchema } = require("../schemas/sales.schema");
 // Tüm pompaların sade listesi (ör. dashboard/liste ekranı için)
 exports.getPumpsList = asyncHandler(async (req, res) => {
   const pumpsList = await pumpService.getPumpsList();
@@ -65,6 +67,26 @@ exports.searchPumps = asyncHandler(async (req, res) => {
     data: items,
     page,
     limit,
+    totalItems,
+  });
+});
+
+// Pompa satışları: arama/sıralama/sayfalama destekli liste
+exports.getPumpSales = asyncHandler(async (req, res) => {
+  const { pumpId } = req.params;
+  const query = salesQuerySchema.parse(req.query);
+
+  const pumpExists = await pumpService.getPump(pumpId);
+  if (!pumpExists) {
+    throw new ApiError(404, "NOT_FOUND", "Pompa bulunamadı.");
+  }
+
+  const { items, totalItems } = await saleService.searchSales({ pumpId }, query);
+  return list(res, {
+    message: "Pompa satışları getirildi.",
+    data: items,
+    page: query.page,
+    limit: query.limit,
     totalItems,
   });
 });

@@ -18,6 +18,13 @@ router.get(
   validate(pumpIdParamSchema, "params"),
   pumpController.getPump,
 );
+// GET /api/pumps/:pumpId/sales -> satış listesi (page, limit, search, sortBy, sortOrder)
+router.get(
+  "/:pumpId/sales",
+  protect,
+  validate(pumpIdParamSchema, "params"),
+  pumpController.getPumpSales,
+);
 // PATCH /api/pumps/:pumpId/status -> tek endpoint, body'deki "status" alanına göre
 // arıza bildirimi (FAULTY) veya bakım tamamlama (ACTIVE) işlemi yapar
 // Pompa durumunu değiştirmek riskli bir işlem, bu yüzden sadece ADMIN yapabilir.

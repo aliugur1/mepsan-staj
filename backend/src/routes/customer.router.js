@@ -20,6 +20,13 @@ router.get(
   validate(customerIdParamSchema, "params"),
   customerController.getCustomer,
 );
+// GET /api/customers/:customerId/sales -> satış listesi (page, limit, search, sortBy, sortOrder)
+router.get(
+  "/:customerId/sales",
+  protect,
+  validate(customerIdParamSchema, "params"),
+  customerController.getCustomerSales,
+);
 
 // Oluşturma/güncelleme/silme: sadece ADMIN.
 // Sıralama önemli: önce protect (kimlik), sonra restrictTo (yetki),

@@ -2,6 +2,8 @@ const asyncHandler = require("../utils/asyncHandler");
 const ApiError = require("../utils/ApiError");
 const { success, list } = require("../utils/apiResponse");
 const customerService = require("../services/customer.service");
+const saleService = require("../services/sale.service");
+const { salesQuerySchema } = require("../schemas/sales.schema");
 
 exports.getCustomerList = asyncHandler(async (req, res) => {
   const customerList = await customerService.getCustomersList();
@@ -96,4 +98,24 @@ exports.deleteCustomer = asyncHandler(async (req, res) => {
 
   await customerService.deleteCustomer(customerId);
   return success(res, { message: "Müşteri silindi." });
+});
+
+// Müşteri satışları: arama/sıralama/sayfalama destekli liste
+exports.getCustomerSales = asyncHandler(async (req, res) => {
+  const { customerId } = req.params;
+  const query = salesQuerySchema.parse(req.query);
+
+  const customerExists = await customerService.getCustomer(customerId);
+  if (!customerExists) {
+    throw new ApiError(404, "NOT_FOUND", "Müşteri bulunamadı.");
+  }
+
+  const { items, totalItems } = await saleService.searchSales({ customerId }, query);
+  return list(res, {
+    message: "Müşteri satışları getirildi.",
+    data: items,
+    page: query.page,
+    limit: query.limit,
+    totalItems,
+  });
 });

@@ -86,7 +86,17 @@ Arayüz `http://localhost:5173` adresinde açılır.
 
 ## Roller
 
-Kayıt ekranından açılan hesaplar `USER` rolündedir ve verileri yalnızca görüntüler. Müşteri ekleme, güncelleme, silme ve pompa durumu değiştirme `ADMIN` rolü ister.
+Kayıt ekranından açılan hesaplar `USER` rolündedir ve verileri yalnızca görüntüler. Satış ekleme, müşteri ekleme, güncelleme, silme ve pompa durumu değiştirme `ADMIN` rolü ister.
+
+## Satış ekleme
+
+Pompa detay ekranındaki **Satış Ekle** düğmesiyle ya da `POST /api/sales` ile yapılır:
+
+```json
+{ "pumpId": "...", "liter": 25.5, "paymentType": "CASH", "customerId": "...", "plateNumber": "68AA123" }
+```
+
+`customerId` ve `plateNumber` isteğe bağlıdır. Ödeme türleri: `CASH`, `CREDIT_CARD`, `ON_ACCOUNT`, `FLEET_CARD`. Yakıt türü, birim fiyat ve tutar pompadan hesaplanır; pompa aktif olmalıdır.
 
 ## Geçmiş
 

@@ -3,6 +3,7 @@ import Navbar from "../Navbar";
 import { useEffect, useState, useMemo } from "react";
 import { api } from "../../api/ApiKey";
 import ModalFault from "../Modal/ModalFault";
+import ModalSale from "../Modal/ModalSale";
 import SummaryCard from "../SummaryCard";
 import { useTable } from "../../hooks/useTable";
 import ModalLoading from "../Modal/ModalLoading";
@@ -16,6 +17,8 @@ import ModalError from "../Modal/ModalError";
 export default function PumpDetails() {
   const { t } = useTranslation();
   const { id } = useParams(); //burada navigate aktardıgımız id yakalıyoruz
+  const [isSaleModalOpen, setIsSaleModalOpen] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0); //satış eklenince verileri yeniden çeker
   const [pumpData, setPumpData] = useState(null);
   const [statisticsData, setStatisticsData] = useState("");
   // const [recentSalesData, setRecentSalesData] = useState("");
@@ -51,7 +54,7 @@ export default function PumpDetails() {
       }
     };
     getSales();
-  }, [id, globalFilter, pagination, sorting]);
+  }, [id, globalFilter, pagination, sorting, refreshKey]);
   useEffect(() => {
     const getAllData = async () => {
       try {
@@ -66,7 +69,7 @@ export default function PumpDetails() {
       }
     }; //şimdi bir daha kodu değiştirme hem objeyi asagıdaki şekilde getirebiliriz
     getAllData();
-  }, [id]);
+  }, [id, refreshKey]);
   const { GetTable } = useTable();
   const location = useLocation();
   const pump = pumpData || location.state; //güncel veri gelene kadar listeden gelen objeyi gösteriyoruz
@@ -280,6 +283,14 @@ export default function PumpDetails() {
           </div>
           <div className="flex items-center gap-4">
             <button
+              onClick={() => setIsSaleModalOpen(true)}
+              disabled={pump?.status !== "ACTIVE"}
+              className="text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 border border-transparent font-medium leading-5 rounded-lg text-sm px-4 py-2.5"
+              type="button"
+            >
+              {t("modalSale.title")}
+            </button>
+            <button
               onClick={() => setIsFaultModalOpen(true)}
               className="text-white bg-red-500 hover:bg-red-700 border border-transparent focus:ring-4 focus:ring-red-200 font-medium leading-5 rounded-lg text-sm px-4 py-2.5 focus:outline-none"
               type="button"
@@ -319,6 +330,16 @@ export default function PumpDetails() {
           <SummaryCard data={summaryMaintenance} />
         </div>
       </div>
+      {isSaleModalOpen && (
+        <ModalSale
+          pump={pump}
+          onClose={() => setIsSaleModalOpen(false)}
+          onSaved={() => {
+            setIsSaleModalOpen(false);
+            setRefreshKey((key) => key + 1);
+          }}
+        />
+      )}
       <ModalFault
         pump={id}
         isModalOpen={isFaultModalOpen}

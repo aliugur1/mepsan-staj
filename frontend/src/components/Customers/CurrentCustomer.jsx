@@ -34,17 +34,18 @@ function CurrentCustomer() {
   const currentUser = async () => {
     //burada backend veri gönderiyoruz
     return await PutData("customers", id, "", {
-      firstName: customerData.firstName,
-      lastName: customerData.lastName,
+      customerType: customerData.customerType,
+      firstName: customerData.firstName ?? undefined,
+      lastName: customerData.lastName ?? undefined,
       email: customerData.email,
       phone: customerData.phone,
-      plateNumber: customerData.plateNumber,
-      city: customerData.city,
-      district: customerData.district,
-      address: customerData.address,
-      companyName: customerData.companyName,
-      taxNumber: customerData.taxNumber,
-      taxOffice: customerData.taxOffice,
+      plateNumber: customerData.plateNumber ?? undefined,
+      city: customerData.city ?? undefined,
+      district: customerData.district ?? undefined,
+      address: customerData.address ?? undefined,
+      companyName: customerData.companyName ?? undefined,
+      taxNumber: customerData.taxNumber ?? undefined,
+      taxOffice: customerData.taxOffice ?? undefined,
     });
   };
   const handleRegister = async (e) => {

@@ -12,8 +12,25 @@ const ALLOWED_SORT_FIELDS = [
   "createdAt",
 ];
 
+// Günlük/aylık sayaçlar satışta artar; gün veya ay değişince kendiliğinden
+// sıfırlanmadığı için okumadan ve satıştan önce eskiyenleri sıfırlıyoruz
+async function resetStaleCounters(db = prisma) {
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+  await db.pump.updateMany({
+    where: { lastSaleAt: { lt: todayStart }, dailyLiter: { gt: 0 } },
+    data: { dailyLiter: 0, dailyRevenue: 0 },
+  });
+  await db.pump.updateMany({
+    where: { lastSaleAt: { lt: monthStart }, monthlyLiter: { gt: 0 } },
+    data: { monthlyLiter: 0, monthlyRevenue: 0 },
+  });
+}
+
 // 1. Pompaları Listeleme Servisi (Tüm kolonları otomatik getirir)
 async function getPumpsList() {
+  await resetStaleCounters();
   const pump = await prisma.pump.findMany({
     orderBy: { createdAt: "desc" },
   });
@@ -32,6 +49,7 @@ async function getPumpsList() {
 }
 // 2. Tek Pompa Servisi (id ile tek kayıt getirir, bulunamazsa null)
 async function getPump(pumpId) {
+  await resetStaleCounters();
   const pump = await prisma.pump.findUnique({
     where: { id: pumpId },
   });
@@ -254,6 +272,7 @@ async function searchPumps({
   const numericLimit = Number(limit);
   const skip = (numericPage - 1) * numericLimit;
 
+  await resetStaleCounters();
   const [items, totalItems] = await Promise.all([
     prisma.pump.findMany({
       where,
@@ -290,6 +309,7 @@ async function setPumpStatus(pumpId, status) {
 }
 
 module.exports = {
+  resetStaleCounters,
   getPumpsList,
   getPump,
   getStatisticsData,

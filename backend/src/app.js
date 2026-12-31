@@ -11,6 +11,7 @@ const userRouter = require("./routes/user.router");
 const customerRouter = require("./routes/customer.router");
 const dashboardRouter = require("./routes/dashboard.router");
 const pumpRouter = require("./routes/pump.router");
+const saleRouter = require("./routes/sale.router");
 const authRouter = require("./routes/auth.router");
 
 const app = express();
@@ -31,6 +32,7 @@ app.use("/api/users", userRouter);
 app.use("/api/customers", customerRouter);
 app.use("/api/dashboard", dashboardRouter);
 app.use("/api/pumps", pumpRouter);
+app.use("/api/sales", saleRouter);
 
 
 // Hata yakalayan middleware EN SONDA olmalı, yoksa hataları yakalamaz

@@ -1,12 +1,17 @@
 import { useNavigate } from "react-router-dom";
 import { useDelete } from "../../hooks/useDelete";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 function ModalDelete({ isModalOpen, onClose, id }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { DeleteData } = useDelete();
+  const [error, setError] = useState("");
+  const handleClose = () => {
+    setError("");
+    onClose();
+  };
   useEffect(() => {
     if (isModalOpen) {
       document.body.style.overflow = "hidden";
@@ -21,8 +26,18 @@ function ModalDelete({ isModalOpen, onClose, id }) {
     if (!e) {
       return;
     }
-    await DeleteData("customers", id);
-    navigate("/customers");
+    setError("");
+    try {
+      await DeleteData("customers", id);
+      navigate("/customers");
+    } catch (err) {
+      // CUSTOMER_HAS_SALES mesajı seçili dilde gösterilsin diye çeviriden geliyor
+      setError(
+        err.errorCode === "CUSTOMER_HAS_SALES"
+          ? t("modalDelete5")
+          : err.message,
+      );
+    }
     //window.location.reload(); // güncel veriyi çekmek için bunu yazdım getAllData yı burada kullanamayız çünkü use effect içinde ona özgü kısa yoldan pencereyi render ettik
   };
   if (!isModalOpen) {
@@ -40,7 +55,7 @@ function ModalDelete({ isModalOpen, onClose, id }) {
             <div className="relative bg-white border border-gray-200 rounded-2xl shadow-sm p-4 md:p-6">
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 className="absolute top-3 inset-e-2.5 text-gray-500 bg-transparent hover:bg-gray-100 hover:text-gray-900 rounded-lg text-sm w-9 h-9 ms-auto inline-flex justify-center items-center"
                 data-modal-hide="popup-modal"
               >
@@ -82,6 +97,7 @@ function ModalDelete({ isModalOpen, onClose, id }) {
                   />
                 </svg>
                 <h3 className="mb-6 text-gray-500">{t("modalDelete2")}</h3>
+                {error && <div className="mb-6 text-red-500">{error}</div>}
                 <div className="flex items-center space-x-4 justify-center">
                   <button
                     data-modal-hide="popup-modal"
@@ -94,7 +110,7 @@ function ModalDelete({ isModalOpen, onClose, id }) {
                   <button
                     data-modal-hide="popup-modal"
                     type="button"
-                    onClick={onClose}
+                    onClick={handleClose}
                     className="text-gray-700 bg-gray-100 box-border border border-gray-200 hover:bg-gray-200 hover:text-gray-900 focus:ring-4 focus:ring-gray-100 font-medium leading-5 rounded-lg text-sm px-4 py-2.5 focus:outline-none"
                   >
                     {t("modalDelete4")}

@@ -181,7 +181,7 @@ model Sale{
   pumpId          String
   pump            Pump    @relation(fields:[pumpId],references:[id])
   customerId      String?
-  customer        Customer? @relation(fields:[customerId],references:[id])
+  customer        Customer? @relation(fields:[customerId],references:[id], onDelete: Restrict)
   fuelType        FuelType  
   liter           Decimal @default(0) @db.Decimal(10, 2)  
   unitPrice       Decimal             @db.Decimal(10, 2)  

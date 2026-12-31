@@ -180,6 +180,7 @@
   "modalDelete2": "Are you sure you want to delete this item?",
   "modalDelete3": "Yes, I'm sure.",
   "modalDelete4": "No, cancel",
+  "modalDelete5": "This customer has sales and cannot be deleted. You can set them to passive instead.",
   "modalExit1": "Close",
   "modalExit2": "Are you sure you want to log out of your account",
   "modalExit3": "Yes, I'm sure.",

@@ -207,6 +207,15 @@ async function changeCustomerStatus(customerId) {
   return updatedCustomer;
 }
 async function deleteCustomer(customerId) {
+  // Satış geçmişi korunsun diye satışı olan müşteri silinmez, pasife alınır
+  const salesCount = await prisma.sale.count({ where: { customerId } });
+  if (salesCount > 0) {
+    throw new ApiError(
+      409,
+      "CUSTOMER_HAS_SALES",
+      "Bu müşterinin satışları var, silinemez. Bunun yerine pasife alabilirsiniz.",
+    );
+  }
   return prisma.customer.delete({
     where: { id: customerId },
   });

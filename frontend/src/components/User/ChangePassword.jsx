@@ -1,4 +1,4 @@
-import { usePut } from "../../hooks/usePut";
+import { usePatch } from "../../hooks/usePatch";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
@@ -20,12 +20,12 @@ export function ChangePassword() {
   const [showPassword, setShowPassword] = useState(false);
   const [showPassword2, setShowPassword2] = useState(false);
   const [showPassword3, setShowPassword3] = useState(false);
-  const { PutData } = usePut();
+  const { PatchData } = usePatch();
   const changePassword = async () => {
-    return await PutData("users", "change-password", "", {
+    return await PatchData("users", "change-password", "", {
       currentPassword: formData.currentPassword,
-      newPassword: formData.password,
-      newPasswordConfirm: formData.passwordConfirm,
+      password: formData.password,
+      passwordConfirm: formData.passwordConfirm,
     });
   };
   const handleRegister = async (e) => {
@@ -44,7 +44,7 @@ export function ChangePassword() {
     } catch (err) {
       //gönderirken hata olursa çalışıyor
       console.log(err);
-      setError(err.response?.data?.message || t("UCPm"));
+      setError(err.message || t("UCPm"));
     } finally {
       setLoading(false);
     }

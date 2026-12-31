@@ -18,7 +18,12 @@ export async function api(path, { skipAuthRedirect = false, ...options } = {}) {
   });
   const body = await response.json();
   if (!response.ok) {
-    if (response.status === 401 && !skipAuthRedirect) {
+    // INVALID_CREDENTIALS yanlış şifre demek, oturum geçerli; çıkış yaptırmıyoruz
+    if (
+      response.status === 401 &&
+      !skipAuthRedirect &&
+      body.errorCode !== "INVALID_CREDENTIALS"
+    ) {
       //burada korumalı sayfayı kontrol ediyor
       localStorage.removeItem("accessToken");
       localStorage.removeItem("user");

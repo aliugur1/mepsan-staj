@@ -18,7 +18,7 @@ export function CurrentUser() {
       setLoading(true);
       setError("");
       try {
-        const data = await api(`/api/users/profile`); //burada ip de statics gidiyoruz
+        const data = await api("/api/users"); //burada ip de statics gidiyoruz
         setUserData(data.data);
       } catch (err) {
         setError(err.response?.data?.message || err.message);
@@ -31,16 +31,17 @@ export function CurrentUser() {
   const { PutData } = usePut();
   const currentUser = async () => {
     //burada backend veri gönderiyoruz
+    //boş (null) alanları göndermiyoruz, backend şeması null kabul etmiyor
     return await PutData("users", "profile", "", {
       firstName: userData.firstName,
       lastName: userData.lastName,
       email: userData.email,
       phone: userData.phone,
-      city: userData.city,
-      district: userData.district,
-      stationAddress: userData.address,
-      stationName: userData.stationName,
-      profileImageUrl: userData.profileImageUrl,
+      city: userData.city ?? undefined,
+      district: userData.district ?? undefined,
+      stationAddress: userData.stationAddress ?? undefined,
+      stationName: userData.stationName ?? undefined,
+      profileImageUrl: userData.profileImageUrl ?? undefined,
     });
   };
   const handleRegister = async (e) => {

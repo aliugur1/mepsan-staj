@@ -115,10 +115,9 @@ export default function ComplexNavbar() {
   const labelClass = menuIsOpen
     ? "opacity-100 whitespace-nowrap"
     : "whitespace-nowrap opacity-100 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100";
-  const [lang, setLang] = useState("TR");
+  const lang = i18n.language === "tr" ? "TR" : "EN";
   const toggleLanguage = () => {
-    setLang((prevLang) => (prevLang === "TR" ? "EN" : "TR"));
-    i18n.changeLanguage(i18n.language == "tr" ? "en" : "tr");
+    i18n.changeLanguage(i18n.language === "tr" ? "en" : "tr");
   };
   return (
     <>

@@ -17,12 +17,12 @@ export default function Customers() {
       setLoading(true);
       setError("");
       try {
-        const search = globalFilter ? `&search=${globalFilter}` : "";
+        const search = globalFilter ? `&search=${encodeURIComponent(globalFilter)}` : "";
         const page = `&page=${pagination.pageIndex + 1}&limit=${pagination.pageSize}`;
         const sort = sorting[0]
           ? `&sortBy=${sorting[0].id}&sortOrder=${sorting[0].desc ? "desc" : "asc"}`
           : "";
-        const data = await api(`/api/customers?${page}${search}${sort}`);
+        const data = await api(`/api/customers/search?${page}${search}${sort}`);
         setCustomersData(data);
       } catch (err) {
         setError(err.response?.data?.message || err.message);

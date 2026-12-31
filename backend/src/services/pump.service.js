@@ -8,6 +8,7 @@ const ALLOWED_SORT_FIELDS = [
   "unitPrice",
   "dailyLiter",
   "dailyRevenue",
+  "lastSaleAt",
   "createdAt",
 ];
 

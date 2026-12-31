@@ -31,7 +31,7 @@ export default function CustomerDetails() {
       setLoading(true);
       setError("");
       try {
-        const search = globalFilter ? `&search=${globalFilter}` : "";
+        const search = globalFilter ? `&search=${encodeURIComponent(globalFilter)}` : "";
         const page = `&page=${pagination.pageIndex + 1}&limit=${pagination.pageSize}`;
         const sort = sorting[0]
           ? `&sortBy=${sorting[0].id}&sortOrder=${sorting[0].desc ? "desc" : "asc"}`

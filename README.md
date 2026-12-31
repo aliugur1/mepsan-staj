@@ -8,6 +8,14 @@ Akaryakıt istasyonu yönetim paneli: pompa, müşteri ve satış takibi.
 
 Tam videoyu izlemek için görsele tıkla: [mepsan-tanitim.mp4](docs/mepsan-tanitim.mp4) (39 saniye).
 
+## Proje hakkında
+
+Bu paneli Mepsan'daki 1 aylık stajımda geliştirdim. Proje bana staj çalışması olarak verildi: bir akaryakıt istasyonunun pompalarını, müşterilerini ve satışlarını tek ekrandan yönetmek.
+
+Bir ayın sonunda ortaya veritabanından arayüze kadar çalışan bir uygulama çıktı. Rol bazlı yetkilendirme, satış ve ciro grafikleri, arıza ve bakım takibi ile Türkçe ve İngilizce arayüz içeriyor.
+
+> **Not:** Bu bir staj projesidir. Mepsan'ın resmi ürünü değildir ve şirket tarafından kullanılmamaktadır.
+
 ## Ekran görüntüleri
 
 Görüntülerdeki müşteri ve satış verileri örnektir.

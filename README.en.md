@@ -8,6 +8,14 @@ A management panel for fuel stations: tracks pumps, customers and sales.
 
 Click the image to watch the full video: [mepsan-tanitim.mp4](docs/mepsan-tanitim.mp4) (39 seconds, in Turkish).
 
+## About the project
+
+I built this panel during my one-month internship at Mepsan. It was assigned to me as my internship project: managing a fuel station's pumps, customers and sales from a single screen.
+
+By the end of the month it had become a working application, from the database to the interface. It includes role-based access, sales and revenue charts, fault and maintenance tracking, and an interface in Turkish and English.
+
+> **Note:** This is an internship project. It is not an official Mepsan product and the company does not use it.
+
 ## Screenshots
 
 The interface is available in Turkish and English. The customers and sales shown are sample data.

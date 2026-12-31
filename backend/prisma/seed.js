@@ -1,9 +1,9 @@
 // prisma/seed.js
-const { PrismaClient } = require("@prisma/client");
+require("dotenv").config();
 const bcrypt = require("bcrypt");
 const { faker } = require("@faker-js/faker");
 
-const prisma = new PrismaClient();
+const prisma = require("../src/config/db");
 
 async function main() {
   // 1. Admin kullanıcısını oluştur
@@ -28,8 +28,10 @@ async function main() {
   await prisma.pump.createMany({
     data: Array.from({ length: 20 }).map((_, i) => ({
       name: `Pompa ${i + 1}`,
-      pumpNumber: i + 1,
+      pumpNumber: String(i + 1),
       serialNumber: `PMP-2026-${String(i + 1).padStart(4, "0")}`,
+      stationCode: "MPS-001",
+      model: faker.helpers.arrayElement(["ProLine_4", "SmartLine_X"]),
       fuelType: faker.helpers.arrayElement([
         "GASOLINE_95",
         "GASOLINE_97",

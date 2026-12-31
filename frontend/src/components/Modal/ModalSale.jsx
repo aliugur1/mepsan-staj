@@ -50,10 +50,12 @@ function ModalSale({ pump, onClose, onSaved }) {
       setSaving(false);
     }
   };
-  const total = (Number(liter) * Number(pump.unitPrice)).toLocaleString(
-    "tr-TR",
-    { style: "currency", currency: "TRY" },
-  );
+  // Kuruş yuvarlaması backend ile aynı çıksın diye tam sayılarla hesaplıyoruz
+  const total = (
+    Math.round(
+      (Math.round(liter * 100) * Math.round(pump.unitPrice * 100)) / 100,
+    ) / 100
+  ).toLocaleString("tr-TR", { style: "currency", currency: "TRY" });
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
       <form
